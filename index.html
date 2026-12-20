@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>أم عمارة — نسيبة بنت كعب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-base: #0d0806;
+      --font-sans: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      /* Apple-ish spring & smooth easing curves */
+      --ease-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --ease-bounce-btn: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-reset-bounce: cubic-bezier(0.18, 1.18, 0.28, 1);
+      --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+
+      /* Fluid baseline sizing */
+      --font-size-line: clamp(1.35rem, 3.4vw + 0.6vh, 2.75rem);
+      --font-size-header: clamp(0.85rem, 1.4vw + 0.3vh, 1.15rem);
+      --line-height-body: 1.5;
+      --item-gap: clamp(1.1rem, 2.8vh, 2.2rem);
+      --content-max-w: min(90vw, 760px);
+      --dome-h: clamp(120px, 19vh, 190px);
+      --logo-size: clamp(46px, 7vh, 72px);
+      --btn-size: clamp(58px, 8.2vh, 72px);
+      --focus-y: 44%;
+    }
+
+    /* Aspect-ratio optimization: tall slab phones & narrow foldable cover screens */
+    @media (max-aspect-ratio: 3/5) {
+      :root {
+        --font-size-line: clamp(1.3rem, 5.6vw, 2.1rem);
+        --content-max-w: 92vw;
+        --item-gap: clamp(1rem, 2.4vh, 1.8rem);
+        --dome-h: clamp(110px, 17vh, 165px);
+        --focus-y: 42%;
+      }
+    }
+
+    /* Aspect-ratio optimization: foldable inner screens & near-square viewports */
+    @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
+      :root {
+        --font-size-line: clamp(1.6rem, 3.2vw, 2.5rem);
+        --content-max-w: min(82vw, 680px);
+        --item-gap: clamp(1.25rem, 2.8vh, 2.1rem);
+        --focus-y: 45%;
+      }
+    }
+
+    /* Aspect-ratio optimization: wide tablets, laptops & landscape phones */
+    @media (min-aspect-ratio: 5/4) {
+      :root {
+        --font-size-line: clamp(1.5rem, 2.8vw + 1vh, 2.95rem);
+        --content-max-w: min(74vw, 880px);
+        --item-gap: clamp(1.2rem, 3.2vh, 2.6rem);
+        --dome-h: clamp(110px, 20vh, 175px);
+        --focus-y: 46%;
+      }
+    }
+
+    /* Short landscape viewports (e.g., phone rotated sideways) */
+    @media (min-aspect-ratio: 16/9) and (max-height: 520px) {
+      :root {
+        --font-size-line: clamp(1.15rem, 5.2vh, 1.8rem);
+        --item-gap: clamp(0.7rem, 2.2vh, 1.15rem);
+        --dome-h: clamp(76px, 22vh, 110px);
+        --logo-size: clamp(36px, 10vh, 52px);
+        --btn-size: clamp(48px, 12vh, 58px);
+        --focus-y: 46%;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-base);
+      color: #fff;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      user-select: none;
+    }
+
+    /* ---------- Premium Dark Animated Gradient Background ---------- */
+    .bg-stage {
+      position: fixed;
+      inset: -18%;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, #3a1a0e 0%, #1a0d08 42%, #090605 100%);
+      filter: blur(60px) saturate(1.25);
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+      opacity: 0.72;
+    }
+
+    .orb-1 {
+      width: 65vw;
+      height: 65vw;
+      max-width: 780px;
+      max-height: 780px;
+      top: -10%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(168, 86, 40, 0.85) 0%, rgba(112, 46, 18, 0.25) 60%, transparent 100%);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 72vw;
+      height: 72vw;
+      max-width: 860px;
+      max-height: 860px;
+      bottom: -18%;
+      left: -12%;
+      background: radial-gradient(circle, rgba(128, 68, 22, 0.8) 0%, rgba(68, 28, 12, 0.2) 65%, transparent 100%);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 55vw;
+      height: 55vw;
+      max-width: 650px;
+      max-height: 650px;
+      top: 32%;
+      left: 24%;
+      background: radial-gradient(circle, rgba(98, 42, 34, 0.65) 0%, rgba(44, 18, 16, 0.15) 62%, transparent 100%);
+      animation: drift3 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0%, 0%) scale(1); }
+      50% { transform: translate(-12%, 14%) scale(1.12); }
+      100% { transform: translate(-6%, 22%) scale(0.95); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0%, 0%) scale(1.05); }
+      50% { transform: translate(16%, -12%) scale(0.92); }
+      100% { transform: translate(8%, -20%) scale(1.14); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0%, 0%) scale(0.95); }
+      50% { transform: translate(10%, 12%) scale(1.16); }
+      100% { transform: translate(-14%, -8%) scale(1); }
+    }
+
+    /* Subtle film grain / depth vignette */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.42) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.34) 0%, transparent 22%, transparent 74%, rgba(0, 0, 0, 0.56) 100%);
+    }
+
+    /* ---------- Top Center Logo + Dome Progressive Blur ---------- */
+    .top-dome-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--dome-h);
+      z-index: 20;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: max(env(safe-area-inset-top, 16px), 18px);
+      pointer-events: none;
+    }
+
+    /* Multi-layer progressive dome blur */
+    .dome-blur {
+      position: absolute;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(115vw, 900px);
+      height: 118%;
+      border-radius: 0 0 50% 50%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .dome-blur-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .dome-blur-layer.l1 {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      mask-image: radial-gradient(ellipse 68% 92% at 50% 12%, black 0%, black 42%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 92% at 50% 12%, black 0%, black 42%, transparent 92%);
+    }
+
+    .dome-blur-layer.l2 {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      mask-image: radial-gradient(ellipse 56% 78% at 50% 8%, black 0%, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 56% 78% at 50% 8%, black 0%, black 35%, transparent 82%);
+    }
+
+    .dome-blur-layer.l3 {
+      backdrop-filter: blur(34px);
+      -webkit-backdrop-filter: blur(34px);
+      background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(16, 10, 8, 0.42) 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 46% 62% at 50% 6%, black 0%, black 25%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse 46% 62% at 50% 6%, black 0%, black 25%, transparent 72%);
+    }
+
+    .logo-slot {
+      position: relative;
+      z-index: 2;
+      height: var(--logo-size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /*
+      For a BLACK logo with transparent background on a dark surface:
+      filter: invert(1) flips black -> pure white while preserving alpha,
+      and mix-blend-mode: screen lets it glow seamlessly into the dark backdrop.
+    */
+    .logo-img {
+      height: 100%;
+      width: auto;
+      max-width: 60vw;
+      object-fit: contain;
+      filter: invert(1) brightness(1.05);
+      mix-blend-mode: screen;
+      opacity: 0.94;
+      display: block;
+    }
+
+    /* ---------- Lyrics / Narrative Viewport ---------- */
+    .stage-viewport {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      /* Soft top/bottom fade masks so lines glide gracefully behind dome & controls */
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 11%,
+        black 24%,
+        black 76%,
+        rgba(0, 0, 0, 0.25) 90%,
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, 0.25) 11%,
+        black 24%,
+        black 76%,
+        rgba(0, 0, 0, 0.25) 90%,
+        transparent 100%
+      );
+    }
+
+    .lyrics-track {
+      position: relative;
+      width: var(--content-max-w);
+      will-change: transform;
+      transition: transform 0.78s var(--ease-spring);
+      padding-inline: 1.25rem;
+    }
+
+    .lyrics-track.is-resetting {
+      transition: transform 1.05s var(--ease-reset-bounce);
+    }
+
+    .lyric-line {
+      margin-bottom: var(--item-gap);
+      transform-origin: right center;
+      cursor: pointer;
+      transition:
+        opacity 0.65s var(--ease-smooth),
+        filter 0.65s var(--ease-smooth),
+        transform 0.72s var(--ease-spring);
+      will-change: transform, opacity, filter;
+    }
+
+    .lyric-line.is-header {
+      margin-bottom: calc(var(--item-gap) * 0.65);
+    }
+
+    .lyric-text {
+      display: inline;
+      font-size: var(--font-size-line);
+      font-weight: 700;
+      line-height: var(--line-height-body);
+      letter-spacing: -0.01em;
+
+      /* RTL fill gradient driven by --p (0% to 100%) */
+      --p: 0%;
+      --dim-alpha: 0.56;
+      background-image: linear-gradient(
+        to left,
+        rgba(255, 255, 255, 1) calc(var(--p) - 6%),
+        rgba(255, 255, 255, var(--dim-alpha)) calc(var(--p) + 6%)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      transition: filter 0.5s ease;
+    }
+
+    .lyric-line.is-header .lyric-text {
+      font-size: var(--font-size-header);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      --dim-alpha: 0.62;
+    }
+
+    /* Distance-based blur & opacity (Apple Music Sing depth-of-field) */
+    .lyric-line[data-dist="0"] {
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1.015);
+    }
+
+    .lyric-line[data-dist="1"] {
+      opacity: 0.56;
+      filter: blur(1.8px);
+      transform: scale(0.985);
+    }
+
+    .lyric-line[data-dist="2"] {
+      opacity: 0.30;
+      filter: blur(4px);
+      transform: scale(0.96);
+    }
+
+    .lyric-line[data-dist="3"] {
+      opacity: 0.14;
+      filter: blur(6.8px);
+      transform: scale(0.94);
+    }
+
+    .lyric-line[data-dist="far"] {
+      opacity: 0.05;
+      filter: blur(9px);
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+
+    /* Subtle luminous lift when active */
+    .lyric-line[data-dist="0"] .lyric-text {
+      filter: drop-shadow(0 0 22px rgba(255, 210, 170, 0.18));
+    }
+
+    /* ---------- Bottom Center Circular Play/Pause Control ---------- */
+    .controls-wrap {
+      position: fixed;
+      bottom: max(env(safe-area-inset-bottom, 22px), 26px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-pause-btn {
+      position: relative;
+      width: var(--btn-size);
+      height: var(--btn-size);
+      border-radius: 50%;
+      /*border: 1px solid rgba(255, 255, 255, 0.16)*/
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      outline: none;
+      transform: scale(1);
+      transition: background-color 0.28s ease;
+    }
+
+    /* Bouncy scale + opacity pulse when pressed */
+    .play-pause-btn.is-bouncing {
+      animation: btnBouncePulse 0.48s var(--ease-bounce-btn);
+    }
+
+    @keyframes btnBouncePulse {
+      0% {
+        transform: scale(1);
+        background-color: rgba(255, 255, 255, 0.14);
+      }
+      38% {
+        transform: scale(1.22);
+        background-color: rgba(255, 255, 255, 0.30);
+      }
+      100% {
+        transform: scale(1);
+        background-color: rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    .icon-layer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transition:
+        opacity 0.34s var(--ease-smooth),
+        filter 0.34s var(--ease-smooth),
+        transform 0.38s var(--ease-spring);
+    }
+
+    .icon-layer svg {
+      width: 40%;
+      height: 40%;
+      fill: currentColor;
+    }
+
+    .icon-play svg {
+      transform: translateX(6%); /* visual optical centering for triangle */
+    }
+
+    /* Default (playing): show pause icon */
+    .play-pause-btn .icon-pause {
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1);
+    }
+    .play-pause-btn .icon-play {
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(0.72);
+      margin-left: -3px;
+    }
+
+    /* Paused state: blur out pause, blur in play */
+    .play-pause-btn.is-paused .icon-pause {
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(0.72);
+    }
+    .play-pause-btn.is-paused .icon-play {
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1);
+      margin-left: -3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated dark gradient background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Top Center Logo with Dome Progressive Blur -->
+  <header class="top-dome-wrap">
+    <div class="dome-blur" aria-hidden="true">
+      <div class="dome-blur-layer l1"></div>
+      <div class="dome-blur-layer l2"></div>
+      <div class="dome-blur-layer l3"></div>
+    </div>
+    <div class="logo-slot">
+      <!-- Replace src with your actual black transparent PNG/SVG logo URL -->
+      <img
+        class="logo-img"
+        src="YOUR_LOGO_URL_HERE"
+        alt="Logo"
+        onerror="this.style.opacity='0'"
+      />
+    </div>
+  </header>
+
+  <!-- Main Sing-style scrolling text -->
+  <main class="stage-viewport" aria-live="polite">
+    <div class="lyrics-track" id="lyricsTrack"></div>
+  </main>
+
+  <!-- Bottom Center Circular Play/Pause Button -->
+  <div class="controls-wrap">
+    <button
+      class="play-pause-btn"
+      id="playPauseBtn"
+      type="button"
+      aria-label="إيقاف مؤقت / تشغيل"
+    >
+      <span class="icon-layer icon-pause" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="4" width="4.4" height="16" rx="1.6" />
+          <rect x="13.6" y="4" width="4.4" height="16" rx="1.6" />
+        </svg>
+      </span>
+      <span class="icon-layer icon-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M6.8 4.4c0-1 1.1-1.6 1.9-1.1l11.2 7.6c.7.5.7 1.6 0 2.1L8.7 20.6c-.8.5-1.9-.1-1.9-1.1V4.4z" />
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <script>
+    // Structured & divided into short, breathable sentences (no emojis)
+    const linesData = [
+      { text: "الصحابية الجليلة أمّ عُمارة", header: true },
+      { text: "نسيبة بنت كعب المازنية الأنصارية رضي الله عنها" },
+
+      { text: "نسبها وإسلامها", header: true },
+      { text: "هي نسيبة بنت كعب بن عمرو من بني مازن من الخزرج، من نساء الأنصار العظيمات." },
+      { text: "أسلمت مبكرًا، وشهدت بيعة العقبة الثانية مع زوجها وابنيها." },
+      { text: "وكانت من القلائل من النساء اللواتي بايعن النبي ﷺ على النصرة والدفاع." },
+
+      { text: "بطولتها في غزوة أُحد", header: true },
+      { text: "اشتهرت أم عمارة رضي الله عنها بشجاعتها اللافتة، وخاصة في غزوة أُحد." },
+      { text: "خرجت في البداية لتسقي الجرحى وتداوي المصابين." },
+      { text: "فلما اشتد القتال وانكشف المسلمون، وقفت بثبات تدافع عن رسول الله ﷺ بنفسها." },
+      { text: "تحمل السيف، وترمي بالسهام." },
+      { text: "قال عنها النبي ﷺ:" },
+      { text: "«ما التفتُّ يمينًا ولا شمالًا يوم أُحد إلا وأنا أراها تقاتل دوني»." },
+      { text: "أُصيبت في غزوة أُحد باثني عشر جرحًا، وكان من أشدها ضربة على عاتقها." },
+      { text: "ظل أثرها سنين طويلة." },
+
+      { text: "تضحية الأسرة", header: true },
+      { text: "كان ابناها يقاتلان معها في أحد." },
+      { text: "ولما جُرح أحدهما، أمرته أن يعود للقتال، وحثّته على الثبات والجهاد." },
+      { text: "واستُشهد ابنها حبيب بن زيد رضي الله عنه بعد أن أرسله رسول الله ﷺ إلى مسيلمة الكذاب." },
+      { text: "فقطّع مسيلمة أطرافه وألقاه في النار حتى مات." },
+      { text: "فقالت عندما بلغها خبر مقتله: «لمثل هذا أعددته، وعند الله احتسبته»." },
+
+      { text: "مشاركاتها بعد أُحد", header: true },
+      { text: "لم تتوقف بطولتها عند أُحد، بل شهدت عدة غزوات ومعارك." },
+      { text: "وكان من أهمها معركة اليمامة ضد مسيلمة الكذاب." },
+      { text: "أُصيبت فيها بجراح بليغة وقُطعت يدها، وكانت حريصة على قتل مسيلمة." },
+      { text: "ثم نجح ابنها عبد الله في الثأر لأخيه وقتل مسيلمة بسيفه." },
+      { text: "فسجدت أم عمارة لله شكرًا." },
+      { text: "توفيت بعد معركة اليمامة بعام متأثرة بجراحها، في خلافة عمر بن الخطاب رضي الله عنه." },
+      { text: "ودُفنت في البقيع." },
+
+      { text: "مكانتها العظيمة", header: true },
+      { text: "قال رسول الله ﷺ عنها يوم أحد:" },
+      { text: "«لمقام نسيبة بنت كعب اليوم خير من مقام فلان وفلان»." },
+      { text: "ودعت أم عمارة النبي ﷺ أن يدعو لها بالجنة، فقال:" },
+      { text: "«اللهم اجعلهم رفقائي في الجنة»." },
+      { text: "فقالت: ما أبالي ما أصابني من الدنيا بعد ذلك." },
+
+      { text: "العبرة من قصتها", header: true },
+      { text: "قصة أم عمارة نموذج خالد للمرأة المؤمنة الشجاعة." },
+      { text: "جمعت بين الإيمان والتضحية والثبات ونصرة الحق." },
+      { text: "فاستحقت مكانة عظيمة في الإسلام والتاريخ، رضي الله عنها وأرضاها." }
+    ];
+
+    const HOLD_AFTER_FULL_MS = 650; // brief pause once line reaches 100% white
+
+    const track = document.getElementById("lyricsTrack");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    // Calculate reading duration smoothly based on text length
+    function getDurationMs(item) {
+      if (item.header) return 1900;
+      const chars = item.text.length;
+      return Math.min(Math.max(2400, chars * 68), 6400);
+    }
+
+    // Build DOM
+    const lineEls = linesData.map((item, idx) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "lyric-line" + (item.header ? " is-header" : "");
+      wrapper.dataset.index = idx;
+
+      const span = document.createElement("span");
+      span.className = "lyric-text";
+      span.textContent = item.text;
+
+      wrapper.appendChild(span);
+      wrapper.addEventListener("click", () => jumpToLine(idx));
+      track.appendChild(wrapper);
+
+      return { wrapper, span, duration: getDurationMs(item) };
+    });
+
+    let currentIndex = 0;
+    let isPlaying = true;
+    let phase = "filling"; // "filling" | "holding"
+    let elapsed = 0;
+    let lastTs = null;
+    let rafId = null;
+
+    function getFocusOffsetY() {
+      const style = getComputedStyle(document.documentElement);
+      const val = parseFloat(style.getPropertyValue("--focus-y")) || 44;
+      return window.innerHeight * (val / 100);
+    }
+
+    function updateLayout(isReset = false) {
+      track.classList.toggle("is-resetting", isReset);
+
+      const activeEl = lineEls[currentIndex].wrapper;
+      const targetCenter = activeEl.offsetTop + activeEl.offsetHeight / 2;
+      const translateY = getFocusOffsetY() - targetCenter;
+      track.style.transform = `translate3d(0, ${translateY}px, 0)`;
+
+      lineEls.forEach((entry, idx) => {
+        const dist = Math.abs(idx - currentIndex);
+        if (dist === 0) entry.wrapper.dataset.dist = "0";
+        else if (dist === 1) entry.wrapper.dataset.dist = "1";
+        else if (dist === 2) entry.wrapper.dataset.dist = "2";
+        else if (dist === 3) entry.wrapper.dataset.dist = "3";
+        else entry.wrapper.dataset.dist = "far";
+
+        // Lines already played stay bright; future lines reset to 0%
+        if (idx < currentIndex) {
+          entry.span.style.setProperty("--p", "106%");
+        } else if (idx > currentIndex) {
+          entry.span.style.setProperty("--p", "0%");
+        }
+      });
+    }
+
+    function setActiveProgress(ratio) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      // Sweep from 0% to 106% so the feathered edge clears completely to 100% white
+      lineEls[currentIndex].span.style.setProperty("--p", `${(clamped * 106).toFixed(2)}%`);
+    }
+
+    function advanceLine() {
+      if (currentIndex < lineEls.length - 1) {
+        currentIndex += 1;
+        elapsed = 0;
+        phase = "filling";
+        setActiveProgress(0);
+        updateLayout(false);
+      } else {
+        // Finished all sentences -> bounce back down to the start & replay
+        currentIndex = 0;
+        elapsed = 0;
+        phase = "filling";
+        lineEls.forEach((entry) => entry.span.style.setProperty("--p", "0%"));
+        updateLayout(true);
+      }
+    }
+
+    function jumpToLine(idx) {
+      currentIndex = idx;
+      elapsed = 0;
+      phase = "filling";
+      setActiveProgress(0);
+      updateLayout(false);
+      lastTs = null;
+    }
+
+    function tick(ts) {
+      if (!isPlaying) {
+        lastTs = null;
+        return;
+      }
+
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min(ts - lastTs, 100); // guard against tab-switch spikes
+      lastTs = ts;
+
+      elapsed += dt;
+
+      if (phase === "filling") {
+        const dur = lineEls[currentIndex].duration;
+        const progress = elapsed / dur;
+        setActiveProgress(progress);
+
+        if (elapsed >= dur) {
+          setActiveProgress(1);
+          phase = "holding";
+          elapsed = 0;
+        }
+      } else if (phase === "holding") {
+        if (elapsed >= HOLD_AFTER_FULL_MS) {
+          advanceLine();
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function triggerButtonBounce() {
+      playPauseBtn.classList.remove("is-bouncing");
+      void playPauseBtn.offsetWidth; // restart keyframe animation cleanly
+      playPauseBtn.classList.add("is-bouncing");
+    }
+
+    playPauseBtn.addEventListener("click", () => {
+      triggerButtonBounce();
+      isPlaying = !isPlaying;
+      playPauseBtn.classList.toggle("is-paused", !isPlaying);
+
+      if (isPlaying) {
+        lastTs = null;
+        rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
+
+    // Keep alignment crisp across phone rotations & foldable posture changes
+    window.addEventListener("resize", () => updateLayout(false));
+
+    // Initial render & autoplay
+    updateLayout(false);
+    setActiveProgress(0);
+    rafId = requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
